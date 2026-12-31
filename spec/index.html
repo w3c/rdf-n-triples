@@ -547,11 +547,20 @@
 
     <section id="sec-other-media-types">
       <h3>Other Media Types</h3>
-      <p>N-Triples has been historically provided with other media types.
-        N-Triples may also be provided as <code>text/plain</code>.
-        When used in this way N-Triples MUST use the escaped form of any character outside US-ASCII.
-        As N-Triples is a subset of Turtle an <a>N-Triples document</a> MAY also be provided as <code>text/turtle</code>.
-        In both of these cases the document is not an N-Triples document as an N-Triples document is only provided as <code>application/n-triples</code>.</p>
+      <p>N-Triples may also be provided as <code>text/plain</code>.
+        In this case, the serialization MUST use only US-ASCII characters.
+        Non-ASCII characters in IRIs and quoted strings are written as
+        <a href="#grammar-production-UCHAR"><code>UCHAR</code></a> escapes.</p>
+
+      <p class="note">The <a href="#grammar-production-BLANK_NODE_LABEL"><code>BLANK_NODE_LABEL</code></a>
+        production does not allow escapes. For example, a serializer can use <code>_:b1</code>
+        for every occurrence of the blank node written as <code>_:é</code>,
+        provided <code>_:b1</code> is not already in use.</p>
+
+      <p>As N-Triples is a subset of Turtle, it MAY also be provided as <code>text/turtle</code>.</p>
+
+      <p>Only content provided as <code>application/n-triples</code> qualifies as an
+        <a>N-Triples document</a> under this specification.</p>
     </section>
    </section>
 
@@ -1249,6 +1258,8 @@
     </li>
     <li>Added a `profile` parameter to the media type in <a href="#sec-mediaReg-n-triples"></a>.
     </li>
+    <li>Added an <a href="#sec-other-media-types">example of choosing a US-ASCII blank node identifier</a>
+      for <code>text/plain</code>.</li>
     <li>Added <a href="#future-proof"></a> specifying that future versions reusing the same media type
       must require a `VERSION` directive with a version label later than `1.2`
       for documents that are not strictly compliant with N-Triples 1.2.
