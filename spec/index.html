@@ -402,11 +402,11 @@
         identifies the same blank node.
       </p>
 
-      <p>Blank node identifiers can include non-ASCII characters directly, as in <code>_:é</code>.
+      <p>For example, <code>_:é</code> is a valid blank node identifier.
         The <a href="#grammar-production-BLANK_NODE_LABEL"><code>BLANK_NODE_LABEL</code></a>
-        production does not allow escape sequences.
-        For ASCII-only output, a serializer can replace every occurrence of <code>_:é</code>
-        with <code>_:b1</code> if that identifier is unused in the document.</p>
+        production does not allow escapes, so <code>_:\u00E9</code> is invalid.
+        For ASCII-only output, a serializer can use <code>_:b1</code> for every occurrence
+        of that blank node if no other blank node uses <code>_:b1</code>.</p>
 
       <pre id="ex-bnodes" class="example nquads" data-transform="updateExample"
            title="Blank nodes in N-Triples">
