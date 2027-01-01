@@ -577,10 +577,9 @@
     <a data-cite="I18N-GLOSSARY#dfn-surrogate" class="lint-ignore">surrogate code points</a>,
     range <code class="codepoint">U+D800</code> to <code class="codepoint">U+DFFF</code>.</p>
 
-    <p class="note" id="utf8-bom">A decoded string that begins with
-      <code class="codepoint">U+FEFF</code> (byte order mark) does not match the
-      <a href="#grammar-production-ntriplesDoc"><code>ntriplesDoc</code></a> production.
-    Documents SHOULD NOT start with a byte order mark <code class="codepoint">U+FEFF</code>.</p>
+    <p id="utf8-bom">Documents SHOULD NOT start with a byte order mark (<code class="codepoint">U+FEFF</code>).
+      A parser MAY ignore a leading byte order mark before applying the grammar
+      (see <a href="https://www.rfc-editor.org/rfc/rfc3629.html#section-6">section 6 of RFC 3629</a>).</p>
 
     <section id="sec-grammar-ws">
       <h3>White Space</h3>
@@ -1219,8 +1218,7 @@
 
   <ul>
     <li>Better align the use of white space and comments with [[RDF12-TURTLE]].</li>
-    <li>Clarified why the grammar excludes a
-      <a href="#utf8-bom">leading UTF-8 byte order mark</a>.</li>
+    <li>Added <a href="#utf8-bom">guidance on the use of a leading UTF-8 byte order mark</a>.</li>
     <li>Removed language about white space use between terminals that would otherwise
       be (mis-)recognized, as this can't happen in N-Triples.</li>
     <li>Clarify the use of <a>blank lines</a>, including those composed of white space
